@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "AI Page Assistant",
+  "version": "1.0",
+  "description": "Summarize any webpage and ask questions with Claude AI",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": ["https://api.pateway.ai/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

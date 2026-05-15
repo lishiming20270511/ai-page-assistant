@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Page Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <span class="logo">⚡ AI Page Assistant</span>
+    <button id="settingsToggle" class="icon-btn" title="Settings">⚙</button>
+  </div>
+
+  <div id="settingsPanel" class="settings-panel hidden">
+    <label>Pateway API Key</label>
+    <div class="input-row">
+      <input type="password" id="apiKeyInput" placeholder="sk-..." />
+      <button id="saveKey" class="btn-primary">Save</button>
+    </div>
+    <p class="hint">Get your key at pateway.ai. Stored locally only.</p>
+  </div>
+
+  <div id="noKeyWarning" class="warning hidden">
+    ⚠ Please set your API key first (click ⚙ above)
+  </div>
+
+  <div id="pageInfo" class="page-info hidden">
+    <span id="pageTitle" class="page-title"></span>
+  </div>
+
+  <button id="summarizeBtn" class="btn-primary btn-full">
+    ✦ Summarize This Page
+  </button>
+
+  <div id="result" class="result hidden">
+    <div class="result-header">
+      <span>Summary</span>
+      <button id="clearResult" class="icon-btn">✕</button>
+    </div>
+    <div id="resultText" class="result-text"></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div id="chatHistory" class="chat-history"></div>
+
+  <div class="chat-input-area">
+    <input type="text" id="chatInput" placeholder="Ask about this page..." />
+    <button id="sendBtn" class="btn-primary">→</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
